@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar usuario' if usuario else 'Registrar usuario' }}{% endblock %}
+{% block contenido %}
+<h1>{{ 'Editar usuario' if usuario else 'Registrar usuario' }}</h1>
+<form class="formulario" method="post" action="{{ '/usuarios/%d/editar' % usuario.id if usuario else '/usuarios' }}">
+  <label>Número de control <input name="num_control" required maxlength="20" value="{{ usuario.num_control if usuario else '' }}"></label>
+  <label>Nombre completo <input name="nombre" required maxlength="100" value="{{ usuario.nombre if usuario else '' }}"></label>
+  <label>Correo electrónico <input type="email" name="correo" required maxlength="120" value="{{ usuario.correo if usuario else '' }}"></label>
+  <label>Carrera <input name="carrera" required maxlength="100" value="{{ usuario.carrera if usuario else '' }}"></label>
+  <div class="acciones"><button class="btn" type="submit">Guardar</button><a class="btn sec" href="/usuarios">Cancelar</a></div>
+</form>
+{% endblock %}

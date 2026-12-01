@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar libro' if libro else 'Registrar libro' }}{% endblock %}
+{% block contenido %}
+<h1>{{ 'Editar libro' if libro else 'Registrar libro' }}</h1>
+<form class="formulario" method="post" action="{{ '/libros/%d/editar' % libro.id if libro else '/libros' }}">
+  <label>ISBN <input name="isbn" required maxlength="20" value="{{ libro.isbn if libro else '' }}"></label>
+  <label>Título <input name="titulo" required maxlength="150" value="{{ libro.titulo if libro else '' }}"></label>
+  <label>Autor <input name="autor" required maxlength="100" value="{{ libro.autor if libro else '' }}"></label>
+  <label>Editorial <input name="editorial" required maxlength="100" value="{{ libro.editorial if libro else '' }}"></label>
+  <div class="fila">
+    <label>Año <input type="number" name="anio" required min="1000" max="2100" value="{{ libro.anio if libro else '' }}"></label>
+    <label>Ejemplares <input type="number" name="ejemplares" required min="1" value="{{ libro.ejemplares if libro else 1 }}"></label>
+  </div>
+  <div class="acciones"><button class="btn" type="submit">Guardar</button><a class="btn sec" href="/libros">Cancelar</a></div>
+</form>
+{% endblock %}

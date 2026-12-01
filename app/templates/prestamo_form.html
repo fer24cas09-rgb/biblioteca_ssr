@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Nuevo préstamo{% endblock %}
+{% block contenido %}
+<h1>Nuevo préstamo</h1>
+{% if not libros or not usuarios %}
+  <p class="vacio">Necesitas al menos un usuario y un libro con ejemplares disponibles para registrar un préstamo.</p>
+{% else %}
+<form class="formulario" method="post" action="/prestamos">
+  <label>Libro
+    <select name="libro_id" required>
+      {% for l in libros %}<option value="{{ l.id }}">{{ l.titulo }} ({{ l.disponibles }} disp.)</option>{% endfor %}
+    </select>
+  </label>
+  <label>Usuario
+    <select name="usuario_id" required>
+      {% for u in usuarios %}<option value="{{ u.id }}">{{ u.nombre }} · {{ u.num_control }}</option>{% endfor %}
+    </select>
+  </label>
+  <p class="nota">El plazo de devolución es de {{ dias }} días a partir de hoy.</p>
+  <div class="acciones"><button class="btn" type="submit">Registrar préstamo</button><a class="btn sec" href="/prestamos">Cancelar</a></div>
+</form>
+{% endif %}
+{% endblock %}

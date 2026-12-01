@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}BiblioTec{% endblock %} · BiblioTec</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="/">BiblioTec <span>Biblioteca Digital</span></a>
+      <nav aria-label="Principal">
+        <a href="/" {% if request.url.path == '/' %}aria-current="page"{% endif %}>Inicio</a>
+        <a href="/libros" {% if request.url.path.startswith('/libros') %}aria-current="page"{% endif %}>Libros</a>
+        <a href="/usuarios" {% if request.url.path.startswith('/usuarios') %}aria-current="page"{% endif %}>Usuarios</a>
+        <a href="/prestamos" {% if request.url.path.startswith('/prestamos') %}aria-current="page"{% endif %}>Préstamos</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido" class="wrap">
+    {% if msg %}<div class="alerta {{ tipo }}" role="status">{{ msg }}</div>{% endif %}
+    {% block contenido %}{% endblock %}
+  </main>
+  <footer class="wrap pie">Instituto Tecnológico de Gustavo A. Madero · Desarrollo web SSR · Proyecto Unidad 4</footer>
+</body>
+</html>

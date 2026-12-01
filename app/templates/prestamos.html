@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block titulo %}Préstamos{% endblock %}
+{% block contenido %}
+<div class="encabezado"><h1>Préstamos y devoluciones</h1><a class="btn" href="/prestamos/nuevo">Nuevo préstamo</a></div>
+<nav class="filtros" aria-label="Filtrar préstamos">
+  <a href="/prestamos" {% if not estado %}aria-current="true"{% endif %}>Todos</a>
+  <a href="/prestamos?estado=activos" {% if estado == 'activos' %}aria-current="true"{% endif %}>Activos</a>
+  <a href="/prestamos?estado=devueltos" {% if estado == 'devueltos' %}aria-current="true"{% endif %}>Devueltos</a>
+</nav>
+{% if prestamos %}
+<div class="tabla-wrap"><table>
+  <thead><tr><th>Libro</th><th>Usuario</th><th>Préstamo</th><th>Límite</th><th>Estado</th><th>Acción</th></tr></thead>
+  <tbody>
+  {% for p in prestamos %}
+    <tr>
+      <td data-label="Libro">{{ p.libro.titulo }}</td><td data-label="Usuario">{{ p.usuario.nombre }}</td>
+      <td data-label="Préstamo">{{ p.fecha_prestamo.strftime('%d/%m/%Y') }}</td>
+      <td data-label="Límite">{{ p.fecha_limite.strftime('%d/%m/%Y') }}</td>
+      <td data-label="Estado">
+        {% if p.fecha_devolucion %}<span class="tag gris">Devuelto {{ p.fecha_devolucion.strftime('%d/%m/%Y') }}</span>
+        {% elif p.vencido %}<span class="tag rojo">Vencido</span>
+        {% else %}<span class="tag verde">Activo</span>{% endif %}
+      </td>
+      <td class="acc">
+        {% if not p.fecha_devolucion %}
+        <form method="post" action="/prestamos/{{ p.id }}/devolver"><button class="btn mini" type="submit">Registrar devolución</button></form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}<p class="vacio">No hay préstamos en esta vista.</p>{% endif %}
+{% endblock %}

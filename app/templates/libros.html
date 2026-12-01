@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo %}Libros{% endblock %}
+{% block contenido %}
+<div class="encabezado"><h1>Libros</h1><a class="btn" href="/libros/nuevo">Registrar libro</a></div>
+<form class="buscar" method="get" action="/libros" role="search">
+  <input type="search" name="q" value="{{ q }}" placeholder="Buscar por título, autor o ISBN" aria-label="Buscar libros">
+  <button class="btn sec" type="submit">Buscar</button>
+</form>
+{% if libros %}
+<div class="tabla-wrap"><table>
+  <thead><tr><th>ISBN</th><th>Título</th><th>Autor</th><th>Editorial</th><th>Año</th><th>Disponibles</th><th>Acciones</th></tr></thead>
+  <tbody>
+  {% for l in libros %}
+    <tr>
+      <td data-label="ISBN">{{ l.isbn }}</td><td data-label="Título">{{ l.titulo }}</td>
+      <td data-label="Autor">{{ l.autor }}</td><td data-label="Editorial">{{ l.editorial }}</td>
+      <td data-label="Año">{{ l.anio }}</td>
+      <td data-label="Disponibles">{{ l.disponibles }} / {{ l.ejemplares }}</td>
+      <td class="acc">
+        <a class="btn mini sec" href="/libros/{{ l.id }}/editar">Editar</a>
+        <form method="post" action="/libros/{{ l.id }}/eliminar" onsubmit="return confirm('¿Eliminar este libro?')">
+          <button class="btn mini peligro" type="submit">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}<p class="vacio">No se encontraron libros.</p>{% endif %}
+{% endblock %}

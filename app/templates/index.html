@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<h1>Panel de la biblioteca</h1>
+<section class="stats" aria-label="Resumen">
+  <div class="stat"><strong>{{ stats.libros }}</strong><span>Libros</span></div>
+  <div class="stat"><strong>{{ stats.usuarios }}</strong><span>Usuarios</span></div>
+  <div class="stat"><strong>{{ stats.activos }}</strong><span>Préstamos activos</span></div>
+  <div class="stat {% if stats.vencidos %}alerta-stat{% endif %}"><strong>{{ stats.vencidos }}</strong><span>Vencidos</span></div>
+</section>
+<div class="acciones">
+  <a class="btn" href="/prestamos/nuevo">Nuevo préstamo</a>
+  <a class="btn sec" href="/libros/nuevo">Registrar libro</a>
+  <a class="btn sec" href="/usuarios/nuevo">Registrar usuario</a>
+</div>
+<h2>Próximas devoluciones</h2>
+{% if activos %}
+<div class="tabla-wrap"><table>
+  <thead><tr><th>Libro</th><th>Usuario</th><th>Fecha límite</th><th>Estado</th></tr></thead>
+  <tbody>
+  {% for p in activos %}
+    <tr><td>{{ p.libro.titulo }}</td><td>{{ p.usuario.nombre }}</td><td>{{ p.fecha_limite.strftime('%d/%m/%Y') }}</td>
+    <td>{% if p.vencido %}<span class="tag rojo">Vencido</span>{% else %}<span class="tag verde">En tiempo</span>{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}<p class="vacio">No hay préstamos activos.</p>{% endif %}
+{% endblock %}
